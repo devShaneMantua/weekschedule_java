@@ -4,7 +4,14 @@
  */
 package com.weeksched.Pages;
 
+import com.weeksched.DBConnection;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import javax.swing.JOptionPane;
+
 import com.weeksched.Pages.Signup;
+import com.weeksched.User;
 
 /**
  *
@@ -19,6 +26,7 @@ public class Login extends javax.swing.JFrame {
      */
     public Login() {
         initComponents();
+        addActionListener();
     }
 
     /**
@@ -32,17 +40,17 @@ public class Login extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         Left = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
+        Icon = new javax.swing.JLabel();
+        Title = new javax.swing.JLabel();
         Right = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        fname = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
+        LoginTitle = new javax.swing.JLabel();
+        IdNoTitle = new javax.swing.JLabel();
+        userNo = new javax.swing.JTextField();
+        PassTitle = new javax.swing.JLabel();
         password = new javax.swing.JPasswordField();
-        jButton1 = new javax.swing.JButton();
-        jLabel4 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
+        infoText = new javax.swing.JLabel();
+        GotoSignUp = new javax.swing.JButton();
+        loginButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("LOGIN");
@@ -54,11 +62,11 @@ public class Login extends javax.swing.JFrame {
         Left.setBackground(new java.awt.Color(0, 204, 204));
         Left.setPreferredSize(new java.awt.Dimension(400, 500));
 
-        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/logo.png"))); // NOI18N
+        Icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/logo.png"))); // NOI18N
 
-        jLabel6.setFont(new java.awt.Font("Showcard Gothic", 1, 24)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel6.setText("Weekly Sched");
+        Title.setFont(new java.awt.Font("Showcard Gothic", 1, 24)); // NOI18N
+        Title.setForeground(new java.awt.Color(255, 255, 255));
+        Title.setText("Weekly Sched");
 
         javax.swing.GroupLayout LeftLayout = new javax.swing.GroupLayout(Left);
         Left.setLayout(LeftLayout);
@@ -68,19 +76,19 @@ public class Login extends javax.swing.JFrame {
                 .addGroup(LeftLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(LeftLayout.createSequentialGroup()
                         .addGap(96, 96, 96)
-                        .addComponent(jLabel6))
+                        .addComponent(Title))
                     .addGroup(LeftLayout.createSequentialGroup()
                         .addGap(49, 49, 49)
-                        .addComponent(jLabel5)))
+                        .addComponent(Icon)))
                 .addContainerGap(51, Short.MAX_VALUE))
         );
         LeftLayout.setVerticalGroup(
             LeftLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, LeftLayout.createSequentialGroup()
                 .addContainerGap(80, Short.MAX_VALUE)
-                .addComponent(jLabel6)
+                .addComponent(Title)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel5)
+                .addComponent(Icon)
                 .addGap(83, 83, 83))
         );
 
@@ -90,49 +98,49 @@ public class Login extends javax.swing.JFrame {
         Right.setBackground(new java.awt.Color(255, 255, 255));
         Right.setMinimumSize(new java.awt.Dimension(400, 500));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 0, 153));
-        jLabel1.setText("LOGIN");
+        LoginTitle.setFont(new java.awt.Font("Segoe UI", 1, 32)); // NOI18N
+        LoginTitle.setForeground(new java.awt.Color(255, 0, 153));
+        LoginTitle.setText("LOGIN");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(51, 51, 51));
-        jLabel2.setText("Email");
+        IdNoTitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        IdNoTitle.setForeground(new java.awt.Color(51, 51, 51));
+        IdNoTitle.setText("ID No");
 
-        fname.setBackground(new java.awt.Color(255, 255, 255));
-        fname.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        fname.setForeground(new java.awt.Color(51, 51, 51));
-        fname.addActionListener(new java.awt.event.ActionListener() {
+        userNo.setBackground(new java.awt.Color(255, 255, 255));
+        userNo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        userNo.setForeground(new java.awt.Color(51, 51, 51));
+        userNo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                fnameActionPerformed(evt);
+                userNoActionPerformed(evt);
             }
         });
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(51, 51, 51));
-        jLabel3.setText("Password");
+        PassTitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        PassTitle.setForeground(new java.awt.Color(51, 51, 51));
+        PassTitle.setText("Password");
 
         password.setBackground(new java.awt.Color(255, 255, 255));
         password.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         password.setForeground(new java.awt.Color(51, 51, 51));
 
-        jButton1.setBackground(new java.awt.Color(0, 255, 204));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(51, 51, 51));
-        jButton1.setText("Login");
+        infoText.setForeground(new java.awt.Color(51, 51, 51));
+        infoText.setText("I don't have an account");
 
-        jLabel4.setForeground(new java.awt.Color(51, 51, 51));
-        jLabel4.setText("I don't have an account");
-
-        jButton2.setBackground(new java.awt.Color(255, 255, 255));
-        jButton2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(204, 0, 153));
-        jButton2.setText("Sign Up");
-        jButton2.setBorder(null);
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        GotoSignUp.setBackground(new java.awt.Color(255, 255, 255));
+        GotoSignUp.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        GotoSignUp.setForeground(new java.awt.Color(204, 0, 153));
+        GotoSignUp.setText("Sign Up");
+        GotoSignUp.setBorder(null);
+        GotoSignUp.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                GotoSignUpActionPerformed(evt);
             }
         });
+
+        loginButton.setBackground(new java.awt.Color(0, 255, 204));
+        loginButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        loginButton.setForeground(new java.awt.Color(51, 51, 51));
+        loginButton.setText("LOGIN");
 
         javax.swing.GroupLayout RightLayout = new javax.swing.GroupLayout(Right);
         Right.setLayout(RightLayout);
@@ -141,42 +149,42 @@ public class Login extends javax.swing.JFrame {
             .addGroup(RightLayout.createSequentialGroup()
                 .addGroup(RightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(RightLayout.createSequentialGroup()
-                        .addGap(144, 144, 144)
-                        .addComponent(jLabel1))
+                        .addGap(142, 142, 142)
+                        .addComponent(LoginTitle))
                     .addGroup(RightLayout.createSequentialGroup()
                         .addGap(40, 40, 40)
                         .addGroup(RightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(fname)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3)
+                            .addComponent(userNo, javax.swing.GroupLayout.DEFAULT_SIZE, 310, Short.MAX_VALUE)
+                            .addComponent(IdNoTitle)
+                            .addComponent(PassTitle)
                             .addComponent(password)
                             .addGroup(RightLayout.createSequentialGroup()
-                                .addComponent(jLabel4)
+                                .addComponent(infoText)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 310, Short.MAX_VALUE))))
+                                .addComponent(GotoSignUp, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(loginButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(50, Short.MAX_VALUE))
         );
         RightLayout.setVerticalGroup(
             RightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(RightLayout.createSequentialGroup()
-                .addGap(38, 38, 38)
-                .addComponent(jLabel1)
-                .addGap(33, 33, 33)
-                .addComponent(jLabel2)
+                .addGap(36, 36, 36)
+                .addComponent(LoginTitle)
+                .addGap(35, 35, 35)
+                .addComponent(IdNoTitle)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(fname, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(userNo, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel3)
+                .addComponent(PassTitle)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(password, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(26, 26, 26)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(53, 53, 53)
+                .addGap(29, 29, 29)
+                .addComponent(loginButton, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(77, 77, 77)
                 .addGroup(RightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(jButton2))
-                .addContainerGap(113, Short.MAX_VALUE))
+                    .addComponent(infoText)
+                    .addComponent(GotoSignUp))
+                .addContainerGap(88, Short.MAX_VALUE))
         );
 
         jPanel1.add(Right);
@@ -200,33 +208,92 @@ public class Login extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void fnameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fnameActionPerformed
+    private void userNoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userNoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_fnameActionPerformed
+        System.out.print("Hello");
+    }//GEN-LAST:event_userNoActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void addActionListener(){
+        loginButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt){
+                handleLogin();
+            }
+        });
+    }
+    
+    private void handleLogin(){
+        String inputUserNo = userNo.getText().trim();
+        String inputPass = new String(password.getPassword()).trim();
+        
+        if(inputUserNo.isEmpty() || inputPass.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please enter both ID Number and Password.");
+            return;
+        }
+        
+        try (Connection conn = DBConnection.getConnection()){
+            
+            String sql = "SELECT * FROM users WHERE user_no=? AND password=?";
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setString(1, inputUserNo);
+            stmt.setString(2, inputPass);
+            
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()){
+                String userID = rs.getString("user_no");
+                String uName = rs.getString("name");
+                String uRole = rs.getString("role");
+                JOptionPane.showMessageDialog(this, "Login successful for " + uName + uRole);
+                
+                User user = new User(userID, uName, uRole);
+                SchedulePage schedulePage = new SchedulePage(user);
+                schedulePage.setVisible(true);
+                schedulePage.pack();
+                schedulePage.setLocationRelativeTo(null);
+                this.dispose(); //close login window
+                
+//                // what window to open next
+//                if("instructor".equalsIgnoreCase(role)){
+//                    new SchedulePage("Instructor").setVisible(true);
+//                } else if ("student".equalsIgnoreCase(role)){
+//                    new SchedulePage("Student").setVisible(true);
+//                } else {
+//                    JOptionPane.showMessageDialog(this, "No page set up for this role yet.");
+//                }
+            }
+            else {
+                JOptionPane.showMessageDialog(this, "Invalid ID No or Password.");
+            }
+            
+        } catch (Exception e){
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Database error: " + e.getMessage());
+        }
+    }
+    
+    private void GotoSignUpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GotoSignUpActionPerformed
         Signup SignupFrame = new Signup();
         SignupFrame.setVisible(true);
         SignupFrame.pack();
         SignupFrame.setLocationRelativeTo(null);
         this.dispose();
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_GotoSignUpActionPerformed
 
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton GotoSignUp;
+    private javax.swing.JLabel Icon;
+    private javax.swing.JLabel IdNoTitle;
     private javax.swing.JPanel Left;
+    private javax.swing.JLabel LoginTitle;
+    private javax.swing.JLabel PassTitle;
     private javax.swing.JPanel Right;
-    private javax.swing.JTextField fname;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel Title;
+    private javax.swing.JLabel infoText;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JButton loginButton;
     private javax.swing.JPasswordField password;
+    private javax.swing.JTextField userNo;
     // End of variables declaration//GEN-END:variables
 }
