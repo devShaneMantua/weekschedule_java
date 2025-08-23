@@ -9,23 +9,42 @@ import java.util.Properties;
 import java.io.InputStream;
 
 public class DBConnection {
+    
+    private static Connection conn = null;
+    
     public static Connection getConnection() {
+        
+        try{
             
-        try (InputStream input = DBConnection.class.getClassLoader().getResourceAsStream("db.properties")) {
-            Properties props = new Properties();
-            props.load(input);
+            if(conn == null || conn.isClosed()){
+                try (InputStream input = DBConnection.class.getClassLoader().getResourceAsStream("db.properties")) {
+                    Properties props = new Properties();
+                    props.load(input);
 
-            String url = props.getProperty("db.url");
-            String user = props.getProperty("db.username");
-            String pass = props.getProperty("db.password");
+                    String url = props.getProperty("db.url");
+                    String user = props.getProperty("db.username");
+                    String pass = props.getProperty("db.password");
 
-            return DriverManager.getConnection(url, user, pass);
+                    conn = DriverManager.getConnection(url, user, pass);
+                    System.out.println("Database connected.");
+                 }
+            }
         }
-
         catch (Exception e) {
             e.printStackTrace();
-            return null;
-        }
-        
-    }
+         }
+         return conn;
+   }
+    
+     public static void closeConnection(){
+            try{
+                if(conn != null && !conn.isClosed()) {
+                    conn.close();
+                    System.out.println("Database connection closed.");
+                }
+            }
+            catch (SQLException e){
+                e.printStackTrace();
+            }
+      }
 }

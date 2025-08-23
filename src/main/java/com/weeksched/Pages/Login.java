@@ -10,7 +10,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import javax.swing.JOptionPane;
 
-import com.weeksched.Pages.Signup;
 import com.weeksched.User;
 
 /**
@@ -48,8 +47,6 @@ public class Login extends javax.swing.JFrame {
         userNo = new javax.swing.JTextField();
         PassTitle = new javax.swing.JLabel();
         password = new javax.swing.JPasswordField();
-        infoText = new javax.swing.JLabel();
-        GotoSignUp = new javax.swing.JButton();
         loginButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -123,20 +120,6 @@ public class Login extends javax.swing.JFrame {
         password.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         password.setForeground(new java.awt.Color(51, 51, 51));
 
-        infoText.setForeground(new java.awt.Color(51, 51, 51));
-        infoText.setText("I don't have an account");
-
-        GotoSignUp.setBackground(new java.awt.Color(255, 255, 255));
-        GotoSignUp.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        GotoSignUp.setForeground(new java.awt.Color(204, 0, 153));
-        GotoSignUp.setText("Sign Up");
-        GotoSignUp.setBorder(null);
-        GotoSignUp.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                GotoSignUpActionPerformed(evt);
-            }
-        });
-
         loginButton.setBackground(new java.awt.Color(0, 255, 204));
         loginButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         loginButton.setForeground(new java.awt.Color(51, 51, 51));
@@ -158,10 +141,6 @@ public class Login extends javax.swing.JFrame {
                             .addComponent(IdNoTitle)
                             .addComponent(PassTitle)
                             .addComponent(password)
-                            .addGroup(RightLayout.createSequentialGroup()
-                                .addComponent(infoText)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(GotoSignUp, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(loginButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(50, Short.MAX_VALUE))
         );
@@ -178,13 +157,9 @@ public class Login extends javax.swing.JFrame {
                 .addComponent(PassTitle)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(password, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29)
+                .addGap(40, 40, 40)
                 .addComponent(loginButton, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(77, 77, 77)
-                .addGroup(RightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(infoText)
-                    .addComponent(GotoSignUp))
-                .addContainerGap(88, Short.MAX_VALUE))
+                .addContainerGap(174, Short.MAX_VALUE))
         );
 
         jPanel1.add(Right);
@@ -230,7 +205,8 @@ public class Login extends javax.swing.JFrame {
             return;
         }
         
-        try (Connection conn = DBConnection.getConnection()){
+        try{
+            Connection conn = DBConnection.getConnection();
             
             String sql = "SELECT * FROM users WHERE user_no=? AND password=?";
             PreparedStatement stmt = conn.prepareStatement(sql);
@@ -239,7 +215,7 @@ public class Login extends javax.swing.JFrame {
             
             ResultSet rs = stmt.executeQuery();
             
-            if (rs.next()){
+            if ( rs.next() ){
                 String userID = rs.getString("user_no");
                 String uName = rs.getString("name");
                 String uRole = rs.getString("role");
@@ -271,18 +247,9 @@ public class Login extends javax.swing.JFrame {
         }
     }
     
-    private void GotoSignUpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GotoSignUpActionPerformed
-        Signup SignupFrame = new Signup();
-        SignupFrame.setVisible(true);
-        SignupFrame.pack();
-        SignupFrame.setLocationRelativeTo(null);
-        this.dispose();
-    }//GEN-LAST:event_GotoSignUpActionPerformed
-
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton GotoSignUp;
     private javax.swing.JLabel Icon;
     private javax.swing.JLabel IdNoTitle;
     private javax.swing.JPanel Left;
@@ -290,7 +257,6 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JLabel PassTitle;
     private javax.swing.JPanel Right;
     private javax.swing.JLabel Title;
-    private javax.swing.JLabel infoText;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JButton loginButton;
     private javax.swing.JPasswordField password;

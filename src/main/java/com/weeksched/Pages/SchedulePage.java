@@ -25,6 +25,7 @@ public class SchedulePage extends javax.swing.JFrame {
         Greetings = new javax.swing.JLabel();
         LogoutBtn = new javax.swing.JButton();
         Role = new javax.swing.JLabel();
+        SystemTitle = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(1000, 600));
@@ -32,44 +33,56 @@ public class SchedulePage extends javax.swing.JFrame {
         Main.setBackground(new java.awt.Color(255, 255, 255));
         Main.setPreferredSize(new java.awt.Dimension(1000, 600));
 
-        Greetings.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        Greetings.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         Greetings.setForeground(new java.awt.Color(51, 51, 51));
-        Greetings.setText("Hello Shane");
+        Greetings.setText("Welcome, Shane!");
 
         LogoutBtn.setBackground(new java.awt.Color(0, 255, 204));
         LogoutBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         LogoutBtn.setForeground(new java.awt.Color(51, 51, 51));
         LogoutBtn.setText("Logout");
+        LogoutBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                LogoutBtnActionPerformed(evt);
+            }
+        });
 
         Role.setForeground(new java.awt.Color(51, 51, 51));
         Role.setText("Student");
+
+        SystemTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        SystemTitle.setForeground(new java.awt.Color(51, 51, 51));
+        SystemTitle.setText("BSIT Weekly Schedule");
 
         javax.swing.GroupLayout MainLayout = new javax.swing.GroupLayout(Main);
         Main.setLayout(MainLayout);
         MainLayout.setHorizontalGroup(
             MainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(MainLayout.createSequentialGroup()
-                .addGap(44, 44, 44)
+                .addGap(30, 30, 30)
                 .addGroup(MainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(MainLayout.createSequentialGroup()
+                        .addComponent(SystemTitle)
+                        .addGap(18, 18, 18)
                         .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 445, Short.MAX_VALUE)
+                        .addComponent(LogoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(36, 36, 36))
                     .addGroup(MainLayout.createSequentialGroup()
                         .addComponent(Greetings)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 621, Short.MAX_VALUE)
-                        .addComponent(LogoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(36, 36, 36))))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         MainLayout.setVerticalGroup(
             MainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(MainLayout.createSequentialGroup()
-                .addGap(31, 31, 31)
-                .addGroup(MainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGap(25, 25, 25)
+                .addGroup(MainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(LogoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Greetings))
+                    .addComponent(SystemTitle)
+                    .addComponent(Role))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Role)
-                .addContainerGap(446, Short.MAX_VALUE))
+                .addComponent(Greetings)
+                .addContainerGap(437, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -86,9 +99,17 @@ public class SchedulePage extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void LogoutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogoutBtnActionPerformed
+        Login loginPage = new Login();
+        loginPage.setVisible(true);
+        loginPage.pack();
+        loginPage.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_LogoutBtnActionPerformed
+
 
     private void setupUI(){
-        Greetings.setText("Hello " + loggedInUser.getName());
+        Greetings.setText("Welcome, " + loggedInUser.getName() + "!");
         Role.setText(loggedInUser.getRole());
         
         if (loggedInUser.getRole().equalsIgnoreCase("Student")) {
@@ -104,5 +125,6 @@ public class SchedulePage extends javax.swing.JFrame {
     private javax.swing.JButton LogoutBtn;
     private javax.swing.JPanel Main;
     private javax.swing.JLabel Role;
+    private javax.swing.JLabel SystemTitle;
     // End of variables declaration//GEN-END:variables
 }
