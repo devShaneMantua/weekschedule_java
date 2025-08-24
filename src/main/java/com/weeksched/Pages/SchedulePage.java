@@ -5,6 +5,7 @@
 package com.weeksched.Pages;
 
 import com.weeksched.DBConnection;
+import com.weeksched.EmailService;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -21,6 +22,9 @@ public class SchedulePage extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SchedulePage.class.getName());
     private User loggedInUser;
+    
+    private Connection conn = DBConnection.getConnection();
+
     
     private String[] days = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
     private HashMap<String, JPanel> dayColumns;
@@ -167,12 +171,16 @@ public class SchedulePage extends javax.swing.JFrame {
         
         if (userRole("Student")) {
                jButton1.setVisible(false);
-        } else if (userRole("Instructor")){
+        }
+        else if (userRole("Instructor")){
 
         }
     }
     
     private void WeeklyScheduleUI(){
+        
+        ScheduleView.removeAll();
+        
         JPanel mainPanel = new JPanel(new GridLayout(1, days.length, 10, 10));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         
@@ -192,7 +200,6 @@ public class SchedulePage extends javax.swing.JFrame {
         
         // ===== FETCHING SCHEDULES FROM DATABASE ===== 
         try{
-            Connection conn = DBConnection.getConnection();
             String sql;
             
             if (userRole("Instructor")){
@@ -225,8 +232,8 @@ public class SchedulePage extends javax.swing.JFrame {
                     String schedRoom = rs.getString("room");
                     String schedStatus = rs.getString("status");
 
-                    addSchedule(schedDay, schedName, schedStartTime, schedInstructor, schedSection, schedRoom, schedStatus);
-                
+                    addSchedule(id, schedDay, schedName, schedStartTime, schedInstructor, schedSection, schedRoom, schedStatus);
+                    
                 }
                 
             } catch (SQLException e){
@@ -244,13 +251,13 @@ public class SchedulePage extends javax.swing.JFrame {
     }
     
     // ===== EACH SCHEDULE =====
-    private JPanel createScheduleBox(String name, String time, String instructor, String section, String room, String status){
+    private JPanel createScheduleBox(int id, String name, String time, String instructor, String section, String room, String status){
         JPanel box = new JPanel();
         box.setLayout(new BoxLayout(box, BoxLayout.Y_AXIS));
         box.setBackground(new Color(135, 206, 250));
 
        if(status.equalsIgnoreCase("cancelled")){
-            box.setBackground(new Color(0, 0, 0));           
+            box.setBackground(new Color(0, 0, 0));
        }
         
         box.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
@@ -278,7 +285,14 @@ public class SchedulePage extends javax.swing.JFrame {
             box.addMouseListener(new MouseAdapter() {
                 @Override
                 public void mouseClicked(MouseEvent e){
-                    String[] options = {"No Class", "Reschedule", "Edit & Delete"};
+                    String[] options;
+                    
+                    if(status.equalsIgnoreCase("Active")){
+                        options = new String[]{"No Class", "Reschedule", "Edit & Delete"};
+                    } else {
+                        options =  new String[]{"Has Class", "Reschedule", "Edit & Delete"};                        
+                    }
+                    
                     int choice = JOptionPane.showOptionDialog(box,
                            name + "\n" + time + "\n"  + room + "\n"  + section + "\n" + instructor + "\n\n",
                             "Schedule Options",
@@ -287,9 +301,23 @@ public class SchedulePage extends javax.swing.JFrame {
                             null, options, EXIT_ON_CLOSE );
 
                     switch(choice){
-                        case 0: JOptionPane.showMessageDialog(box, "Class is Cancelled"); break;
+                        case 0:
+                            if (status.equalsIgnoreCase("Active")){
+                                updateSchedStatus(id, "Cancelled");
+                                 sendEmail(name, section, "Cancelled");
+                            }
+                            else { 
+                                updateSchedStatus(id, "Active");
+                                sendEmail(name, section, "Active");                                
+                            }
+                            
+                            WeeklyScheduleUI();
+                            break;
+                            
                         case 1: JOptionPane.showMessageDialog(box, "Rescheduled"); break;
+                        
                         case 2: JOptionPane.showMessageDialog(box, "Edit & Delete"); break;
+                        
                         default: break;
                     }
                 }
@@ -302,8 +330,8 @@ public class SchedulePage extends javax.swing.JFrame {
     
     
     // ===== ADD NEW SCHEDULE =====
-    private void addSchedule(String day, String name, String time, String instructor, String section, String room, String status){
-        JPanel scheduleBox = createScheduleBox(name, time, instructor, section, room, status);
+    private void addSchedule(int id, String day, String name, String time, String instructor, String section, String room, String status){
+        JPanel scheduleBox = createScheduleBox(id, name, time, instructor, section, room, status);
         
         if (dayColumns.containsKey(day)){
             dayColumns.get(day).add(scheduleBox);
@@ -313,6 +341,58 @@ public class SchedulePage extends javax.swing.JFrame {
     }
     
     // ===== ACTIONS =====
+    private void updateSchedStatus(int scheduleID, String newStatus){
+        try{
+            String sql = "UPDATE  schedule SET status=? WHERE id=?";
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setString(1, newStatus);
+            stmt.setInt(2, scheduleID);
+            stmt.executeUpdate();
+            stmt.close();
+            JOptionPane.showMessageDialog(null, "Schedule updated to " + newStatus);
+            
+        }
+        catch (Exception e){
+            JOptionPane.showMessageDialog(null, "Error updating schedule. " + e.getMessage());
+        }
+        
+    }
+    
+    private void sendEmail(String scheduleName, String section, String status ){
+        
+        SwingWorker<Void, Void> worker = new SwingWorker<>() {
+            @Override
+            protected Void doInBackground(){
+                 try{
+                        String sql = "SELECT email FROM users WHERE section=?";
+                        PreparedStatement stmt = conn.prepareStatement(sql);
+                        stmt.setString(1, section);
+                        ResultSet rs = stmt.executeQuery();
+
+                        if(rs.next()){
+                            String studentEmail = rs.getString("email");
+
+                            String msg = status.equalsIgnoreCase("Cancelled") ? "Yehey! No class for " : "You have class for ";
+                            String msgStatus = status.equalsIgnoreCase("Cancelled")? "NO CLASS" : "HAS CLASS";
+
+                            EmailService.sendEmail(studentEmail, scheduleName + ": " + msgStatus,  msg + scheduleName);
+
+                        }
+
+                        System.out.println("Students are notified");
+
+                    } catch (Exception e){
+                        JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
+                    }
+                    
+                 return null;
+
+            }
+        };
+         
+        worker.execute();
+ 
+    }
 
     
     // ===== OTHERS =====

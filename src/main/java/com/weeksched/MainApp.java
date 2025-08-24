@@ -21,11 +21,5 @@ public class MainApp {
 //        schedulePage.pack();1456
 //        schedulePage.setLocationRelativeTo(null);
 
-
-//        // Student views schedule
-//        Student.viewSchedule(1);
-//
-//        // Instructor cancels class #1
-//        Instructor.updateScheduleStatus(1, "Cancelled");
     }
 }

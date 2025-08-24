@@ -29,7 +29,7 @@ public class EmailService {
             msg.setFrom(new InternetAddress(fromEmail));
             msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
             msg.setSubject(subject);
-            msg.setText(messageText + "\n\nSent at: " + new java.util.Date());
+            msg.setText(messageText + "\n\n\nSent at: " + new java.util.Date());
             Transport.send(msg);
             System.out.println("✅ Email sent to " + to);
         }
