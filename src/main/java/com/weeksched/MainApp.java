@@ -15,10 +15,10 @@ public class MainApp {
          LoginFrame.pack();
          LoginFrame.setLocationRelativeTo(null);
 
-//        User user = new User(123, "Shane", "Instructor");
+//        User user = new User(123, "Shane", "Instructor", "email", null);
 //        SchedulePage schedulePage = new SchedulePage(user);
 //        schedulePage.setVisible(true);
-//        schedulePage.pack();1456
+//        schedulePage.pack();
 //        schedulePage.setLocationRelativeTo(null);
 
     }

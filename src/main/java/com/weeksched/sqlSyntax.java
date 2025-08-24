@@ -1,5 +1,5 @@
 
-/* ===== Example CRUD syntax in Java with JDBC ===== */
+/* ===== Example CRUD syntax ( FOR GUIDE ONLY ) ===== */
 
 package com.weeksched;
 

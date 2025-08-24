@@ -3,9 +3,17 @@ package com.weeksched;
 import jakarta.mail.*;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.Properties;
+import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
 
 public class EmailService {
+    
+    private static Connection conn = DBConnection.getConnection();
+    
     public static void sendEmail(String to, String subject, String messageText) {
         final String fromEmail = "REMOVED"; 
         final String password = "REMOVED"; // from Google App Passwords
@@ -38,4 +46,44 @@ public class EmailService {
         }
         
     }
+    
+    
+    
+    public static void sendUpdatesToStudents(String scheduleName, String section, String status ){
+        
+        // swing worker para mo work nalang sa background ang pag send sa emails.
+        SwingWorker<Void, Void> worker = new SwingWorker<>() {
+            @Override
+            protected Void doInBackground(){
+                 
+                    try{
+                            String sql = "SELECT email FROM users WHERE section=?";
+                            PreparedStatement stmt = conn.prepareStatement(sql);
+                            stmt.setString(1, section);
+                            ResultSet rs = stmt.executeQuery();
+
+                            while(rs.next()){
+                                String studentEmail = rs.getString("email");
+
+                                String msg = status.equalsIgnoreCase("Cancelled") ? "Yehey! No class for " : "You have class for ";
+                                String msgStatus = status.equalsIgnoreCase("Cancelled")? "NO CLASS" : "HAS CLASS";
+
+                                sendEmail(studentEmail, scheduleName + ": " + msgStatus,  msg + scheduleName);
+
+                            }
+
+                            System.out.println("Students are notified");
+
+                        } catch (Exception e){
+                            JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
+                        }
+
+                     return null;
+                }
+            };
+            worker.execute();
+    }
 }
+
+
+

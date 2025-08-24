@@ -37,7 +37,7 @@ public class Login extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        Main = new javax.swing.JPanel();
         Left = new javax.swing.JPanel();
         Icon = new javax.swing.JLabel();
         Title = new javax.swing.JLabel();
@@ -52,9 +52,9 @@ public class Login extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("LOGIN");
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setPreferredSize(new java.awt.Dimension(800, 500));
-        jPanel1.setLayout(null);
+        Main.setBackground(new java.awt.Color(255, 255, 255));
+        Main.setPreferredSize(new java.awt.Dimension(800, 500));
+        Main.setLayout(new javax.swing.BoxLayout(Main, javax.swing.BoxLayout.LINE_AXIS));
 
         Left.setBackground(new java.awt.Color(0, 204, 204));
         Left.setPreferredSize(new java.awt.Dimension(400, 500));
@@ -77,7 +77,7 @@ public class Login extends javax.swing.JFrame {
                     .addGroup(LeftLayout.createSequentialGroup()
                         .addGap(49, 49, 49)
                         .addComponent(Icon)))
-                .addContainerGap(51, Short.MAX_VALUE))
+                .addContainerGap(47, Short.MAX_VALUE))
         );
         LeftLayout.setVerticalGroup(
             LeftLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -89,8 +89,7 @@ public class Login extends javax.swing.JFrame {
                 .addGap(83, 83, 83))
         );
 
-        jPanel1.add(Left);
-        Left.setBounds(0, 0, 400, 500);
+        Main.add(Left);
 
         Right.setBackground(new java.awt.Color(255, 255, 255));
         Right.setMinimumSize(new java.awt.Dimension(400, 500));
@@ -130,26 +129,25 @@ public class Login extends javax.swing.JFrame {
         RightLayout.setHorizontalGroup(
             RightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(RightLayout.createSequentialGroup()
-                .addGroup(RightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(RightLayout.createSequentialGroup()
-                        .addGap(142, 142, 142)
-                        .addComponent(LoginTitle))
-                    .addGroup(RightLayout.createSequentialGroup()
-                        .addGap(40, 40, 40)
-                        .addGroup(RightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(userNo, javax.swing.GroupLayout.DEFAULT_SIZE, 310, Short.MAX_VALUE)
-                            .addComponent(IdNoTitle)
-                            .addComponent(PassTitle)
-                            .addComponent(password)
-                            .addComponent(loginButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                .addContainerGap(50, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(RightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(userNo)
+                    .addComponent(IdNoTitle)
+                    .addComponent(PassTitle)
+                    .addComponent(password, javax.swing.GroupLayout.DEFAULT_SIZE, 310, Short.MAX_VALUE)
+                    .addComponent(loginButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(46, 46, 46))
+            .addGroup(RightLayout.createSequentialGroup()
+                .addGap(148, 148, 148)
+                .addComponent(LoginTitle)
+                .addContainerGap(157, Short.MAX_VALUE))
         );
         RightLayout.setVerticalGroup(
             RightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(RightLayout.createSequentialGroup()
-                .addGap(36, 36, 36)
+                .addGap(32, 32, 32)
                 .addComponent(LoginTitle)
-                .addGap(35, 35, 35)
+                .addGap(38, 38, 38)
                 .addComponent(IdNoTitle)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(userNo, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -157,35 +155,35 @@ public class Login extends javax.swing.JFrame {
                 .addComponent(PassTitle)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(password, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(40, 40, 40)
+                .addGap(31, 31, 31)
                 .addComponent(loginButton, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(174, Short.MAX_VALUE))
+                .addContainerGap(184, Short.MAX_VALUE))
         );
 
-        jPanel1.add(Right);
-        Right.setBounds(400, 0, 400, 500);
+        Main.add(Right);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(Main, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(Main, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
+
+        Main.getAccessibleContext().setAccessibleName("Login Page");
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void userNoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userNoActionPerformed
         // TODO add your handling code here:
-        System.out.print("Hello");
     }//GEN-LAST:event_userNoActionPerformed
 
     private void addActionListener(){
@@ -201,7 +199,7 @@ public class Login extends javax.swing.JFrame {
         String inputPass = new String(password.getPassword()).trim();
         
         if(inputUserNo.isEmpty() || inputPass.isEmpty()){
-            JOptionPane.showMessageDialog(this, "Please enter both ID Number and Password.");
+            JOptionPane.showMessageDialog(this, "Please enter both your ID Number and Password.");
             return;
         }
         
@@ -222,14 +220,15 @@ public class Login extends javax.swing.JFrame {
                 String uEmail = rs.getString("email");                
                 String uSection = rs.getString("section");
                 
-                JOptionPane.showMessageDialog(this, "Login successful for " + uName + "  (" + userID + ")");
+                JOptionPane.showMessageDialog(this, "Login successful for " + uName + "  (" + uRole + ")");
                 
                 User user = new User(userID, uName, uRole, uEmail, uSection);
+                
                 SchedulePage schedulePage = new SchedulePage(user);
                 schedulePage.setVisible(true);
                 schedulePage.pack();
                 schedulePage.setLocationRelativeTo(null);
-                this.dispose(); //close login window
+                this.dispose();
                 
 //                // what window to open next
 //                if("instructor".equalsIgnoreCase(role)){
@@ -257,10 +256,10 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JLabel IdNoTitle;
     private javax.swing.JPanel Left;
     private javax.swing.JLabel LoginTitle;
+    private javax.swing.JPanel Main;
     private javax.swing.JLabel PassTitle;
     private javax.swing.JPanel Right;
     private javax.swing.JLabel Title;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JButton loginButton;
     private javax.swing.JPasswordField password;
     private javax.swing.JTextField userNo;

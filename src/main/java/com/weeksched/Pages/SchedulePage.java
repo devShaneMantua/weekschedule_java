@@ -6,18 +6,31 @@ package com.weeksched.Pages;
 
 import com.weeksched.DBConnection;
 import com.weeksched.EmailService;
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-
 import com.weeksched.User;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.HashMap;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 
-
+/**
+ *
+ * @author User
+ */
 public class SchedulePage extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SchedulePage.class.getName());
@@ -42,116 +55,137 @@ public class SchedulePage extends javax.swing.JFrame {
 
         Main = new javax.swing.JPanel();
         Header = new javax.swing.JPanel();
-        Greetings = new javax.swing.JLabel();
-        LogoutBtn = new javax.swing.JButton();
-        Role = new javax.swing.JLabel();
+        Left = new javax.swing.JPanel();
         SystemTitle = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        AddSchedBtn = new javax.swing.JButton();
+        Right = new javax.swing.JPanel();
+        Info = new javax.swing.JPanel();
+        Greetings = new javax.swing.JLabel();
+        Role = new javax.swing.JLabel();
+        LogoutBtn = new javax.swing.JButton();
         ScheduleView = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1000, 555));
 
-        Main.setPreferredSize(new java.awt.Dimension(1000, 555));
-        Main.setLayout(null);
+        Main.setBackground(new java.awt.Color(255, 255, 255));
+        Main.setPreferredSize(new java.awt.Dimension(1000, 700));
+        Main.setLayout(new java.awt.BorderLayout());
 
-        Header.setBackground(new java.awt.Color(153, 255, 204));
-        Header.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        Header.setPreferredSize(new java.awt.Dimension(1000, 555));
+        Header.setBackground(new java.awt.Color(255, 255, 255));
+        Header.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        Header.setPreferredSize(new java.awt.Dimension(1000, 60));
+        Header.setLayout(new javax.swing.BoxLayout(Header, javax.swing.BoxLayout.LINE_AXIS));
+
+        Left.setBackground(new java.awt.Color(0, 51, 51));
+        Left.setMinimumSize(new java.awt.Dimension(390, 40));
+        Left.setPreferredSize(new java.awt.Dimension(600, 51));
+        Left.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        SystemTitle.setBackground(new java.awt.Color(0, 51, 51));
+        SystemTitle.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        SystemTitle.setForeground(new java.awt.Color(255, 255, 255));
+        SystemTitle.setText("BSIT Weekly Schedule");
+        SystemTitle.setAlignmentY(0.0F);
+        SystemTitle.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        Left.add(SystemTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 8, 240, 40));
+
+        AddSchedBtn.setBackground(new java.awt.Color(0, 153, 153));
+        AddSchedBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        AddSchedBtn.setForeground(new java.awt.Color(255, 255, 255));
+        AddSchedBtn.setText("New Schedule");
+        AddSchedBtn.setAlignmentY(0.0F);
+        AddSchedBtn.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        AddSchedBtn.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        AddSchedBtn.setInheritsPopupMenu(true);
+        AddSchedBtn.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        Left.add(AddSchedBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(278, 14, 110, 30));
+
+        Header.add(Left);
+
+        Right.setBackground(new java.awt.Color(0, 51, 51));
+        Right.setAlignmentX(0.0F);
+        Right.setAlignmentY(0.0F);
+        Right.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        Right.setMaximumSize(new java.awt.Dimension(50, 60));
+        Right.setMinimumSize(new java.awt.Dimension(50, 60));
+        Right.setPreferredSize(new java.awt.Dimension(300, 60));
+        Right.setLayout(new java.awt.GridBagLayout());
+
+        Info.setBackground(new java.awt.Color(0, 51, 51));
+        Info.setForeground(new java.awt.Color(255, 255, 255));
+        Info.setPreferredSize(new java.awt.Dimension(150, 53));
 
         Greetings.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        Greetings.setForeground(new java.awt.Color(51, 51, 51));
+        Greetings.setForeground(new java.awt.Color(255, 255, 255));
         Greetings.setText("Welcome, Shane!");
+        Greetings.setAlignmentY(0.0F);
 
-        LogoutBtn.setBackground(new java.awt.Color(0, 255, 204));
+        Role.setForeground(new java.awt.Color(255, 255, 255));
+        Role.setText("Student");
+        Role.setAlignmentY(0.0F);
+        Role.setMaximumSize(new java.awt.Dimension(30, 5));
+        Role.setMinimumSize(new java.awt.Dimension(30, 5));
+
+        javax.swing.GroupLayout InfoLayout = new javax.swing.GroupLayout(Info);
+        Info.setLayout(InfoLayout);
+        InfoLayout.setHorizontalGroup(
+            InfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(InfoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(InfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Greetings, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        InfoLayout.setVerticalGroup(
+            InfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(InfoLayout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(InfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(InfoLayout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Greetings))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        Right.add(Info, new java.awt.GridBagConstraints());
+
+        LogoutBtn.setBackground(new java.awt.Color(0, 153, 153));
         LogoutBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        LogoutBtn.setForeground(new java.awt.Color(51, 51, 51));
+        LogoutBtn.setForeground(new java.awt.Color(255, 255, 255));
         LogoutBtn.setText("Logout");
+        LogoutBtn.setAlignmentX(0.5F);
+        LogoutBtn.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        LogoutBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        LogoutBtn.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        LogoutBtn.setMaximumSize(new java.awt.Dimension(70, 30));
+        LogoutBtn.setMinimumSize(new java.awt.Dimension(70, 30));
+        LogoutBtn.setPreferredSize(new java.awt.Dimension(84, 30));
         LogoutBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 LogoutBtnActionPerformed(evt);
             }
         });
+        Right.add(LogoutBtn, new java.awt.GridBagConstraints());
 
-        Role.setForeground(new java.awt.Color(51, 51, 51));
-        Role.setText("Student");
-        Role.setMaximumSize(new java.awt.Dimension(30, 5));
-        Role.setMinimumSize(new java.awt.Dimension(30, 5));
+        Header.add(Right);
 
-        SystemTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        SystemTitle.setForeground(new java.awt.Color(51, 51, 51));
-        SystemTitle.setText("BSIT Weekly Schedule");
-
-        jButton1.setBackground(new java.awt.Color(0, 255, 204));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(51, 51, 51));
-        jButton1.setText("New Schedule");
-        jButton1.setMargin(new java.awt.Insets(0, 0, 0, 0));
-
-        javax.swing.GroupLayout HeaderLayout = new javax.swing.GroupLayout(Header);
-        Header.setLayout(HeaderLayout);
-        HeaderLayout.setHorizontalGroup(
-            HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, HeaderLayout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addComponent(SystemTitle)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 349, Short.MAX_VALUE)
-                .addGroup(HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Greetings, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addComponent(LogoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(32, 32, 32))
-        );
-        HeaderLayout.setVerticalGroup(
-            HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(HeaderLayout.createSequentialGroup()
-                .addGap(8, 8, 8)
-                .addGroup(HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(SystemTitle)
-                    .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(HeaderLayout.createSequentialGroup()
-                        .addGroup(HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(Greetings, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(LogoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(3, 3, 3)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        Main.add(Header);
-        Header.setBounds(0, 0, 1000, 50);
+        Main.add(Header, java.awt.BorderLayout.PAGE_START);
 
         ScheduleView.setBackground(new java.awt.Color(255, 255, 255));
-        ScheduleView.setPreferredSize(new java.awt.Dimension(1000, 555));
-
-        javax.swing.GroupLayout ScheduleViewLayout = new javax.swing.GroupLayout(ScheduleView);
-        ScheduleView.setLayout(ScheduleViewLayout);
-        ScheduleViewLayout.setHorizontalGroup(
-            ScheduleViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-        ScheduleViewLayout.setVerticalGroup(
-            ScheduleViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 590, Short.MAX_VALUE)
-        );
-
-        Main.add(ScheduleView);
-        ScheduleView.setBounds(0, 50, 1000, 590);
+        ScheduleView.setLayout(new java.awt.BorderLayout());
+        Main.add(ScheduleView, java.awt.BorderLayout.CENTER);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Main, javax.swing.GroupLayout.PREFERRED_SIZE, 985, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(Main, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(Main, javax.swing.GroupLayout.PREFERRED_SIZE, 516, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(39, Short.MAX_VALUE))
+            .addComponent(Main, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -170,13 +204,15 @@ public class SchedulePage extends javax.swing.JFrame {
         Role.setText(loggedInUser.getRole());
         
         if (userRole("Student")) {
-               jButton1.setVisible(false);
+               AddSchedBtn.setVisible(false);
         }
         else if (userRole("Instructor")){
 
         }
     }
     
+    
+    // ===== SCHEDULE VIEW ===== 
     private void WeeklyScheduleUI(){
         
         ScheduleView.removeAll();
@@ -281,6 +317,9 @@ public class SchedulePage extends javax.swing.JFrame {
         box.add(sectionL);
         box.add(roomL);
         
+        
+        // ===== TINY WINDOWS ===== 
+        
         if(userRole("Instructor")){
             box.addMouseListener(new MouseAdapter() {
                 @Override
@@ -303,12 +342,13 @@ public class SchedulePage extends javax.swing.JFrame {
                     switch(choice){
                         case 0:
                             if (status.equalsIgnoreCase("Active")){
+                                
                                 updateSchedStatus(id, "Cancelled");
-                                 sendEmail(name, section, "Cancelled");
+                                EmailService.sendUpdatesToStudents(name, section, "Cancelled");
                             }
                             else { 
                                 updateSchedStatus(id, "Active");
-                                sendEmail(name, section, "Active");                                
+                                EmailService.sendUpdatesToStudents(name, section, "Active");
                             }
                             
                             WeeklyScheduleUI();
@@ -330,6 +370,7 @@ public class SchedulePage extends javax.swing.JFrame {
     
     
     // ===== ADD NEW SCHEDULE =====
+    
     private void addSchedule(int id, String day, String name, String time, String instructor, String section, String room, String status){
         JPanel scheduleBox = createScheduleBox(id, name, time, instructor, section, room, status);
         
@@ -340,7 +381,11 @@ public class SchedulePage extends javax.swing.JFrame {
         }
     }
     
+    
+    
+    
     // ===== ACTIONS =====
+    
     private void updateSchedStatus(int scheduleID, String newStatus){
         try{
             String sql = "UPDATE  schedule SET status=? WHERE id=?";
@@ -358,41 +403,7 @@ public class SchedulePage extends javax.swing.JFrame {
         
     }
     
-    private void sendEmail(String scheduleName, String section, String status ){
-        
-        SwingWorker<Void, Void> worker = new SwingWorker<>() {
-            @Override
-            protected Void doInBackground(){
-                 try{
-                        String sql = "SELECT email FROM users WHERE section=?";
-                        PreparedStatement stmt = conn.prepareStatement(sql);
-                        stmt.setString(1, section);
-                        ResultSet rs = stmt.executeQuery();
-
-                        if(rs.next()){
-                            String studentEmail = rs.getString("email");
-
-                            String msg = status.equalsIgnoreCase("Cancelled") ? "Yehey! No class for " : "You have class for ";
-                            String msgStatus = status.equalsIgnoreCase("Cancelled")? "NO CLASS" : "HAS CLASS";
-
-                            EmailService.sendEmail(studentEmail, scheduleName + ": " + msgStatus,  msg + scheduleName);
-
-                        }
-
-                        System.out.println("Students are notified");
-
-                    } catch (Exception e){
-                        JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
-                    }
-                    
-                 return null;
-
-            }
-        };
-         
-        worker.execute();
- 
-    }
+    
 
     
     // ===== OTHERS =====
@@ -400,15 +411,17 @@ public class SchedulePage extends javax.swing.JFrame {
         return loggedInUser.getRole().equalsIgnoreCase(role);
     }
 
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AddSchedBtn;
     private javax.swing.JLabel Greetings;
     private javax.swing.JPanel Header;
+    private javax.swing.JPanel Info;
+    private javax.swing.JPanel Left;
     private javax.swing.JButton LogoutBtn;
     private javax.swing.JPanel Main;
+    private javax.swing.JPanel Right;
     private javax.swing.JLabel Role;
     private javax.swing.JPanel ScheduleView;
     private javax.swing.JLabel SystemTitle;
-    private javax.swing.JButton jButton1;
     // End of variables declaration//GEN-END:variables
 }

@@ -4,10 +4,6 @@
  */
 package com.weeksched;
 
-/**
- *
- * @author User
- */
 public class User {
     
     private int user_no;
