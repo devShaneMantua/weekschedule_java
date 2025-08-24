@@ -5,16 +5,24 @@
 package com.weeksched.Pages;
 
 import com.weeksched.User;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.HashMap;
+import javax.swing.*;
 
 public class SchedulePage extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SchedulePage.class.getName());
     private User loggedInUser;
     
+    private String[] days = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+    private HashMap<String, JPanel> dayColumns;
+    
     public SchedulePage(User user) {
         this.loggedInUser = user;
         initComponents();
         setupUI();
+        WeeklyScheduleUI();
     }
 
     @SuppressWarnings("unchecked")
@@ -22,18 +30,25 @@ public class SchedulePage extends javax.swing.JFrame {
     private void initComponents() {
 
         Main = new javax.swing.JPanel();
+        Header = new javax.swing.JPanel();
         Greetings = new javax.swing.JLabel();
         LogoutBtn = new javax.swing.JButton();
         Role = new javax.swing.JLabel();
         SystemTitle = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        ScheduleView = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1000, 600));
+        setPreferredSize(new java.awt.Dimension(1000, 555));
 
-        Main.setBackground(new java.awt.Color(255, 255, 255));
-        Main.setPreferredSize(new java.awt.Dimension(1000, 600));
+        Main.setPreferredSize(new java.awt.Dimension(1000, 555));
+        Main.setLayout(null);
 
-        Greetings.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        Header.setBackground(new java.awt.Color(153, 255, 204));
+        Header.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        Header.setPreferredSize(new java.awt.Dimension(1000, 555));
+
+        Greetings.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Greetings.setForeground(new java.awt.Color(51, 51, 51));
         Greetings.setText("Welcome, Shane!");
 
@@ -49,51 +64,83 @@ public class SchedulePage extends javax.swing.JFrame {
 
         Role.setForeground(new java.awt.Color(51, 51, 51));
         Role.setText("Student");
+        Role.setMaximumSize(new java.awt.Dimension(30, 5));
+        Role.setMinimumSize(new java.awt.Dimension(30, 5));
 
         SystemTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         SystemTitle.setForeground(new java.awt.Color(51, 51, 51));
         SystemTitle.setText("BSIT Weekly Schedule");
 
-        javax.swing.GroupLayout MainLayout = new javax.swing.GroupLayout(Main);
-        Main.setLayout(MainLayout);
-        MainLayout.setHorizontalGroup(
-            MainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(MainLayout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addGroup(MainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(MainLayout.createSequentialGroup()
-                        .addComponent(SystemTitle)
-                        .addGap(18, 18, 18)
-                        .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 445, Short.MAX_VALUE)
-                        .addComponent(LogoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(36, 36, 36))
-                    .addGroup(MainLayout.createSequentialGroup()
-                        .addComponent(Greetings)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+        jButton1.setBackground(new java.awt.Color(0, 255, 204));
+        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(51, 51, 51));
+        jButton1.setText("New Schedule");
+        jButton1.setMargin(new java.awt.Insets(0, 0, 0, 0));
+
+        javax.swing.GroupLayout HeaderLayout = new javax.swing.GroupLayout(Header);
+        Header.setLayout(HeaderLayout);
+        HeaderLayout.setHorizontalGroup(
+            HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, HeaderLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(SystemTitle)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 349, Short.MAX_VALUE)
+                .addGroup(HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Greetings, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(LogoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(32, 32, 32))
         );
-        MainLayout.setVerticalGroup(
-            MainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(MainLayout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addGroup(MainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(LogoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+        HeaderLayout.setVerticalGroup(
+            HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(HeaderLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(SystemTitle)
-                    .addComponent(Role))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Greetings)
-                .addContainerGap(437, Short.MAX_VALUE))
+                    .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(HeaderLayout.createSequentialGroup()
+                        .addGroup(HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(Greetings, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LogoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(3, 3, 3)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        Main.add(Header);
+        Header.setBounds(0, 0, 1000, 50);
+
+        ScheduleView.setBackground(new java.awt.Color(255, 255, 255));
+        ScheduleView.setPreferredSize(new java.awt.Dimension(1000, 555));
+
+        javax.swing.GroupLayout ScheduleViewLayout = new javax.swing.GroupLayout(ScheduleView);
+        ScheduleView.setLayout(ScheduleViewLayout);
+        ScheduleViewLayout.setHorizontalGroup(
+            ScheduleViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        ScheduleViewLayout.setVerticalGroup(
+            ScheduleViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 570, Short.MAX_VALUE)
+        );
+
+        Main.add(ScheduleView);
+        ScheduleView.setBounds(0, 50, 990, 570);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Main, javax.swing.GroupLayout.DEFAULT_SIZE, 921, Short.MAX_VALUE)
+            .addComponent(Main, javax.swing.GroupLayout.PREFERRED_SIZE, 985, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Main, javax.swing.GroupLayout.DEFAULT_SIZE, 531, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(Main, javax.swing.GroupLayout.PREFERRED_SIZE, 516, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -107,7 +154,6 @@ public class SchedulePage extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_LogoutBtnActionPerformed
 
-
     private void setupUI(){
         Greetings.setText("Welcome, " + loggedInUser.getName() + "!");
         Role.setText(loggedInUser.getRole());
@@ -119,12 +165,104 @@ public class SchedulePage extends javax.swing.JFrame {
         }
     }
     
+    private void WeeklyScheduleUI(){
+        JPanel mainPanel = new JPanel(new GridLayout(1, days.length, 10, 10));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        
+        dayColumns = new HashMap<>();
+        
+        for(String day : days){
+            JPanel dayPanel = new JPanel();
+            dayPanel.setLayout(new BoxLayout(dayPanel, BoxLayout.Y_AXIS));
+            dayPanel.setBorder(BorderFactory.createTitledBorder(day));
+            dayColumns.put(day, dayPanel);
+            mainPanel.add(dayPanel);
+        }
+        
+        ScheduleView.setLayout(new BorderLayout());
+        ScheduleView.add(mainPanel, BorderLayout.CENTER);
+        
+        addSchedule("Monday", "Java Class", "8:00am - 10:00am", "John Doe", "BSIT-3A", "Room 5");
+        addSchedule("Tuesday", "OOP Class", "8:00am - 10:00am", "Jane Doe", "BSIT-3B", "Room 1");
+        addSchedule("Wednesday", "CCNA Class", "8:00am - 10:00am", "Sarah Smith", "BSIT-3C", "Room 3");
+        addSchedule("Friday", "Math Class", "8:00am - 10:00am", "Jake Paul", "BSIT-3A", "Room 4");
+        
+        ScheduleView.revalidate();
+        ScheduleView.repaint();
+    }
+    
+    // ===== EACH SCHEDULE =====
+    private JPanel createScheduleBox(String name, String time, String instructor, String section, String room){
+        JPanel box = new JPanel();
+        box.setLayout(new BoxLayout(box, BoxLayout.Y_AXIS));
+        box.setBackground(new Color(135, 206, 250));
+        box.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
+        box.setMaximumSize(new Dimension(150, 80));
+        
+        JLabel nameL = new JLabel(name, SwingConstants.CENTER);
+        JLabel timeL = new JLabel(time, SwingConstants.CENTER);
+        JLabel instructorL = new JLabel(instructor, SwingConstants.CENTER);
+        JLabel sectionL = new JLabel(section, SwingConstants.CENTER);
+        JLabel roomL = new JLabel(room, SwingConstants.CENTER);
+        
+        nameL.setAlignmentX(Component.CENTER_ALIGNMENT);
+        timeL.setAlignmentX(Component.CENTER_ALIGNMENT);
+        instructorL.setAlignmentX(Component.CENTER_ALIGNMENT);
+        sectionL.setAlignmentX(Component.CENTER_ALIGNMENT);
+        roomL.setAlignmentX(Component.CENTER_ALIGNMENT);
+        
+        box.add(nameL);
+        box.add(timeL);
+        box.add(instructorL);
+        box.add(sectionL);
+        box.add(roomL);
+        
+        box.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e){
+                String[] options = {"Cancel Class", "Reschedule", "Edit & Delete"};
+                int choice = JOptionPane.showOptionDialog(box,
+                        "What would you like to do?",
+                        "Schedule Options",
+                        JOptionPane.DEFAULT_OPTION,
+                        JOptionPane.INFORMATION_MESSAGE,
+                        null, options, EXIT_ON_CLOSE );
+                
+                switch(choice){
+                    case 0: JOptionPane.showMessageDialog(box, "Canceled Class"); break;
+                    case 1: JOptionPane.showMessageDialog(box, "Rescheduled"); break;
+                    case 2: JOptionPane.showMessageDialog(box, "Edit & Delete"); break;
+                    default: break;
+                }
+            }
+        });
+        
+        
+        return box;
+
+    }
+    
+    
+    // ===== ADD NEW SCHEDULE =====
+    private void addSchedule(String day, String name, String time, String instructor, String section, String room){
+        JPanel scheduleBox = createScheduleBox(name, time, instructor, section, room);
+        
+        if(dayColumns.containsKey(day)){
+            dayColumns.get(day).add(scheduleBox);
+            dayColumns.get(day).revalidate();
+            dayColumns.get(day).repaint();
+        }
+    }
+    
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Greetings;
+    private javax.swing.JPanel Header;
     private javax.swing.JButton LogoutBtn;
     private javax.swing.JPanel Main;
     private javax.swing.JLabel Role;
+    private javax.swing.JPanel ScheduleView;
     private javax.swing.JLabel SystemTitle;
+    private javax.swing.JButton jButton1;
     // End of variables declaration//GEN-END:variables
 }
