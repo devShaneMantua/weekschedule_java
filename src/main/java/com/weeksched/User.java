@@ -10,18 +10,23 @@ package com.weeksched;
  */
 public class User {
     
-    private String user_id;
+    private int user_no;
     private String name;
     private String role;
+    private String email;
+    private String section;
     
-    public User(String user_id, String name, String role) {
-        this.user_id = user_id;
+    public User(int user_no, String name, String role, String email, String section) {
+        this.user_no = user_no;
         this.name = name;
         this.role = role;
+        this.email = email;
+        this.section = section;
     }
     
-    public String getId(){ return user_id; }
+    public int getUserId(){ return user_no; }
     public String getName(){ return name; } 
     public String getRole(){ return role; } 
-
+    public String getEmail(){ return email; } 
+    public String getSection(){ return section; }     
 }

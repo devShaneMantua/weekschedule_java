@@ -4,11 +4,18 @@
  */
 package com.weeksched.Pages;
 
-import com.weeksched.User;
+import com.weeksched.DBConnection;
 import java.awt.*;
 import java.awt.event.*;
-import java.util.HashMap;
 import javax.swing.*;
+
+import com.weeksched.User;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.HashMap;
+
 
 public class SchedulePage extends javax.swing.JFrame {
     
@@ -124,11 +131,11 @@ public class SchedulePage extends javax.swing.JFrame {
         );
         ScheduleViewLayout.setVerticalGroup(
             ScheduleViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 570, Short.MAX_VALUE)
+            .addGap(0, 590, Short.MAX_VALUE)
         );
 
         Main.add(ScheduleView);
-        ScheduleView.setBounds(0, 50, 990, 570);
+        ScheduleView.setBounds(0, 50, 1000, 590);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -140,7 +147,7 @@ public class SchedulePage extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(Main, javax.swing.GroupLayout.PREFERRED_SIZE, 516, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(39, Short.MAX_VALUE))
         );
 
         pack();
@@ -158,10 +165,10 @@ public class SchedulePage extends javax.swing.JFrame {
         Greetings.setText("Welcome, " + loggedInUser.getName() + "!");
         Role.setText(loggedInUser.getRole());
         
-        if (loggedInUser.getRole().equalsIgnoreCase("Student")) {
-            
-        } else if (loggedInUser.getRole().equalsIgnoreCase("Instructor")){
-            // Show CRUD buttons
+        if (userRole("Student")) {
+               jButton1.setVisible(false);
+        } else if (userRole("Instructor")){
+
         }
     }
     
@@ -182,20 +189,70 @@ public class SchedulePage extends javax.swing.JFrame {
         ScheduleView.setLayout(new BorderLayout());
         ScheduleView.add(mainPanel, BorderLayout.CENTER);
         
-        addSchedule("Monday", "Java Class", "8:00am - 10:00am", "John Doe", "BSIT-3A", "Room 5");
-        addSchedule("Tuesday", "OOP Class", "8:00am - 10:00am", "Jane Doe", "BSIT-3B", "Room 1");
-        addSchedule("Wednesday", "CCNA Class", "8:00am - 10:00am", "Sarah Smith", "BSIT-3C", "Room 3");
-        addSchedule("Friday", "Math Class", "8:00am - 10:00am", "Jake Paul", "BSIT-3A", "Room 4");
+        
+        // ===== FETCHING SCHEDULES FROM DATABASE ===== 
+        try{
+            Connection conn = DBConnection.getConnection();
+            String sql;
+            
+            if (userRole("Instructor")){
+                sql = " SELECT schedule.*, users.name AS instructor_name FROM schedule JOIN users ON schedule.instructor_id = users.user_no WHERE instructor_id=? ORDER BY start_time ASC";
+            }
+            else if (userRole("Student")){
+                sql = " SELECT schedule.*, users.name AS instructor_name FROM schedule JOIN users ON schedule.instructor_id = users.user_no WHERE schedule.section=? ORDER BY start_time ASC";       
+            } else {
+                sql = "SELECT * FROM schedule";
+            }
+            
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            
+            if (userRole("Instructor")){
+                  stmt.setInt(1, loggedInUser.getUserId());
+            } else if (userRole("Student")) {
+                 stmt.setString(1, loggedInUser.getSection());
+            }
+            
+            try(ResultSet rs = stmt.executeQuery()){
+                
+                while (rs.next()){
+                    int id = rs.getInt("id");
+                    String schedName = rs.getString("name");
+                    String schedDay = rs.getString("day");
+                    String schedStartTime = rs.getString("start_time");
+                    String schedEndTime = rs.getString("end_time");
+                    String schedInstructor = rs.getString("instructor_name");
+                    String schedSection = rs.getString("section");
+                    String schedRoom = rs.getString("room");
+                    String schedStatus = rs.getString("status");
+
+                    addSchedule(schedDay, schedName, schedStartTime, schedInstructor, schedSection, schedRoom, schedStatus);
+                
+                }
+                
+            } catch (SQLException e){
+                  JOptionPane.showMessageDialog(this, "SQL Error: " + e.getMessage());
+            }
+            
+        } catch (Exception e){
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Database error: " + e.getMessage());
+        }
+        
         
         ScheduleView.revalidate();
         ScheduleView.repaint();
     }
     
     // ===== EACH SCHEDULE =====
-    private JPanel createScheduleBox(String name, String time, String instructor, String section, String room){
+    private JPanel createScheduleBox(String name, String time, String instructor, String section, String room, String status){
         JPanel box = new JPanel();
         box.setLayout(new BoxLayout(box, BoxLayout.Y_AXIS));
         box.setBackground(new Color(135, 206, 250));
+
+       if(status.equalsIgnoreCase("cancelled")){
+            box.setBackground(new Color(0, 0, 0));           
+       }
+        
         box.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
         box.setMaximumSize(new Dimension(150, 80));
         
@@ -217,26 +274,27 @@ public class SchedulePage extends javax.swing.JFrame {
         box.add(sectionL);
         box.add(roomL);
         
-        box.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e){
-                String[] options = {"Cancel Class", "Reschedule", "Edit & Delete"};
-                int choice = JOptionPane.showOptionDialog(box,
-                        "What would you like to do?",
-                        "Schedule Options",
-                        JOptionPane.DEFAULT_OPTION,
-                        JOptionPane.INFORMATION_MESSAGE,
-                        null, options, EXIT_ON_CLOSE );
-                
-                switch(choice){
-                    case 0: JOptionPane.showMessageDialog(box, "Canceled Class"); break;
-                    case 1: JOptionPane.showMessageDialog(box, "Rescheduled"); break;
-                    case 2: JOptionPane.showMessageDialog(box, "Edit & Delete"); break;
-                    default: break;
+        if(userRole("Instructor")){
+            box.addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseClicked(MouseEvent e){
+                    String[] options = {"No Class", "Reschedule", "Edit & Delete"};
+                    int choice = JOptionPane.showOptionDialog(box,
+                           name + "\n" + time + "\n"  + room + "\n"  + section + "\n" + instructor + "\n\n",
+                            "Schedule Options",
+                            JOptionPane.DEFAULT_OPTION,
+                            JOptionPane.INFORMATION_MESSAGE,
+                            null, options, EXIT_ON_CLOSE );
+
+                    switch(choice){
+                        case 0: JOptionPane.showMessageDialog(box, "Class is Cancelled"); break;
+                        case 1: JOptionPane.showMessageDialog(box, "Rescheduled"); break;
+                        case 2: JOptionPane.showMessageDialog(box, "Edit & Delete"); break;
+                        default: break;
+                    }
                 }
-            }
-        });
-        
+            });
+        }
         
         return box;
 
@@ -244,17 +302,25 @@ public class SchedulePage extends javax.swing.JFrame {
     
     
     // ===== ADD NEW SCHEDULE =====
-    private void addSchedule(String day, String name, String time, String instructor, String section, String room){
-        JPanel scheduleBox = createScheduleBox(name, time, instructor, section, room);
+    private void addSchedule(String day, String name, String time, String instructor, String section, String room, String status){
+        JPanel scheduleBox = createScheduleBox(name, time, instructor, section, room, status);
         
-        if(dayColumns.containsKey(day)){
+        if (dayColumns.containsKey(day)){
             dayColumns.get(day).add(scheduleBox);
             dayColumns.get(day).revalidate();
             dayColumns.get(day).repaint();
         }
     }
     
+    // ===== ACTIONS =====
+
     
+    // ===== OTHERS =====
+    private boolean userRole(String role){
+        return loggedInUser.getRole().equalsIgnoreCase(role);
+    }
+
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Greetings;
     private javax.swing.JPanel Header;

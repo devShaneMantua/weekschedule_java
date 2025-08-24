@@ -216,12 +216,15 @@ public class Login extends javax.swing.JFrame {
             ResultSet rs = stmt.executeQuery();
             
             if ( rs.next() ){
-                String userID = rs.getString("user_no");
+                int userID = rs.getInt("user_no");
                 String uName = rs.getString("name");
                 String uRole = rs.getString("role");
-                JOptionPane.showMessageDialog(this, "Login successful for " + uName + uRole);
+                String uEmail = rs.getString("email");                
+                String uSection = rs.getString("section");
                 
-                User user = new User(userID, uName, uRole);
+                JOptionPane.showMessageDialog(this, "Login successful for " + uName + "  (" + userID + ")");
+                
+                User user = new User(userID, uName, uRole, uEmail, uSection);
                 SchedulePage schedulePage = new SchedulePage(user);
                 schedulePage.setVisible(true);
                 schedulePage.pack();
