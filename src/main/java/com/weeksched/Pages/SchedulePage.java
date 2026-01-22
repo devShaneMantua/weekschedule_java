@@ -98,6 +98,11 @@ public class SchedulePage extends javax.swing.JFrame {
         AddSchedBtn.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         AddSchedBtn.setInheritsPopupMenu(true);
         AddSchedBtn.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        AddSchedBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AddSchedBtnActionPerformed(evt);
+            }
+        });
         Left.add(AddSchedBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(278, 14, 110, 30));
 
         Header.add(Left);
@@ -113,12 +118,14 @@ public class SchedulePage extends javax.swing.JFrame {
 
         Info.setBackground(new java.awt.Color(0, 51, 51));
         Info.setForeground(new java.awt.Color(255, 255, 255));
-        Info.setPreferredSize(new java.awt.Dimension(150, 53));
+        Info.setMaximumSize(new java.awt.Dimension(500, 500));
+        Info.setPreferredSize(new java.awt.Dimension(180, 53));
 
         Greetings.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Greetings.setForeground(new java.awt.Color(255, 255, 255));
         Greetings.setText("Welcome, Shane!");
         Greetings.setAlignmentY(0.0F);
+        Greetings.setPreferredSize(new java.awt.Dimension(128, 20));
 
         Role.setForeground(new java.awt.Color(255, 255, 255));
         Role.setText("Student");
@@ -133,19 +140,17 @@ public class SchedulePage extends javax.swing.JFrame {
             .addGroup(InfoLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(InfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Greetings, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Greetings, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         InfoLayout.setVerticalGroup(
             InfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(InfoLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
-                .addGroup(InfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(InfoLayout.createSequentialGroup()
-                        .addGap(19, 19, 19)
-                        .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(Greetings))
+                .addComponent(Greetings, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(Role, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -199,6 +204,32 @@ public class SchedulePage extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_LogoutBtnActionPerformed
 
+    private void AddSchedBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddSchedBtnActionPerformed
+        // TODO add your handling code here
+    }//GEN-LAST:event_AddSchedBtnActionPerformed
+
+    // ===== ADD NEW SCHEDULE ===== 
+    public void addSchedule(String name, String day, String start_time, String end_time, int instructor_id, String section, String status, String room){
+         try{
+            String sql;
+            sql = "INSERT INTO schedule (name, day, start_time, end_time,  instructor_id, section, status, room ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            
+            stmt.setString(1, name);
+            stmt.setString(2, day);
+            stmt.setString(3, start_time);
+            stmt.setString(4, end_time);
+            stmt.setInt(5, instructor_id);
+            stmt.setString(6, section);
+            stmt.setString(7, status);
+            stmt.setString(8, room);
+        }
+         
+        catch (SQLException e){
+            JOptionPane.showMessageDialog(this, "SQL Error: " + e.getMessage());
+        }
+    }
+    
     private void setupUI(){
         Greetings.setText("Welcome, " + loggedInUser.getName() + "!");
         Role.setText(loggedInUser.getRole());

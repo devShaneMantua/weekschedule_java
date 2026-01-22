@@ -10,7 +10,7 @@ public class sqlSyntax {
     Connection conn = DBConnection.getConnection();
 
     // INSERT example
-    public void insertStudent(String name, String email) {
+    public  void insertStudent(String name, String email) {
         String sql = "INSERT INTO students (name, email) VALUES (?, ?)";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, name);
