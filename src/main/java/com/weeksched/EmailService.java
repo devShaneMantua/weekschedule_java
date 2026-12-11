@@ -6,6 +6,7 @@ import jakarta.mail.internet.MimeMessage;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.io.InputStream;
 import java.util.Properties;
 import javax.swing.JOptionPane;
 import javax.swing.SwingWorker;
@@ -15,8 +16,20 @@ public class EmailService {
     private static Connection conn = DBConnection.getConnection();
     
     public static void sendEmail(String to, String subject, String messageText) {
-        final String fromEmail = "REMOVED"; 
-        final String password = "REMOVED"; // from Google App Passwords
+        // Credentials are loaded from email.properties (git-ignored). See email.example.properties.
+        Properties creds = new Properties();
+        try (InputStream input = EmailService.class.getClassLoader().getResourceAsStream("email.properties")) {
+            if (input == null) {
+                System.err.println("email.properties not found; copy email.example.properties and fill it in.");
+                return;
+            }
+            creds.load(input);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return;
+        }
+        final String fromEmail = creds.getProperty("email.username");
+        final String password = creds.getProperty("email.password"); // Google App Password
 
         Properties props = new Properties();
         props.put("mail.smtp.host", "smtp.gmail.com");
